@@ -1,0 +1,123 @@
+/*
+ * Page-scoped palette. It overrides the site's --color-* tokens so shared
+ * components (Button, SectionHeading) pick up this product's colors unchanged.
+ */
+.theme {
+  --color-background: #fbf7ef;
+  --color-foreground: #141a33;
+  --color-muted-foreground: #565c72;
+  --color-card: #ffffff;
+  --color-card-foreground: #141a33;
+  --color-card-muted: #f3ecdf;
+  --color-border: #e7dece;
+  --color-border-strong: #cdc1ab;
+  --color-primary: #2450dc;
+  --color-primary-foreground: #ffffff;
+  --color-primary-hover: #1a3fb8;
+  --color-accent: #2450dc;
+  --color-accent-soft: rgba(36, 80, 220, 0.08);
+  --navy: #121a38;
+  --shadow-soft: 0 1px 2px rgba(20, 26, 51, 0.05), 0 14px 36px -14px rgba(20, 26, 51, 0.18);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/*
+ * globals.css sets border-color on every element outside a cascade layer, which
+ * beats Tailwind's border color utilities. Feed it this page's border color, and
+ * use the classes below where a border needs a different one.
+ */
+.theme,
+.navy {
+  --border: var(--color-border);
+}
+
+.option {
+  border-color: transparent;
+}
+
+label:hover > .option:not(.optionSelected) {
+  border-color: var(--color-border-strong);
+}
+
+label > .optionSelected,
+.popular {
+  border-color: #c6ee4e;
+}
+
+.stackedFace {
+  border-color: var(--color-card);
+}
+
+.shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.5s var(--blink-delay, 0s) infinite;
+}
+
+.pop {
+  animation: pop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq[open] .chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+@keyframes pop {
+  from { transform: scale(0.94); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme {
+    --color-background: #0c1124;
+    --color-foreground: #f6f1e6;
+    --color-muted-foreground: #aab2cc;
+    --color-card: #151c37;
+    --color-card-foreground: #f6f1e6;
+    --color-card-muted: #1c2546;
+    --color-border: #28325a;
+    --color-border-strong: #4d5a8c;
+    --color-primary: #3b64ee;
+    --color-primary-hover: #2f55d6;
+    --color-accent: #8fabff;
+    --color-accent-soft: rgba(143, 171, 255, 0.12);
+    --navy: #151d3e;
+    --shadow-soft: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Navy band: always dark, in both color schemes. Must follow .theme. */
+.navy {
+  --color-foreground: #f8f3e8;
+  --color-muted-foreground: #b3bbd6;
+  --color-accent: #c6ee4e;
+  --color-accent-soft: rgba(198, 238, 78, 0.1);
+  --color-card: #1b2549;
+  --color-card-foreground: #f8f3e8;
+  --color-card-muted: #243059;
+  --color-border: #2f3c69;
+  --color-border-strong: #7482b5;
+  background: var(--navy);
+  color: var(--color-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink,
+  .pop {
+    animation: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { teamAvatarMakerCheckout } from "@/config/gumroad";
 import type { Product, Tool } from "@/types/content";
 
 export const products: Product[] = [
@@ -38,11 +39,20 @@ export const products: Product[] = [
       "Fast browser-based workflow for creating consistent digital avatars",
     ],
     whoItIsFor: "Teams, creators, and digital professionals who want simple, expressive profile art for websites, communities, portfolios, and projects.",
-    purchaseUrl: "https://atlasstudio4.gumroad.com/l/avatar-generator",
+    purchaseUrl: teamAvatarMakerCheckout.current,
     badge: "Digital product",
     image: {
       src: "/images/products/team-avatar-maker/team-avatar-maker-preview.webp",
       alt: "Team Avatar Maker interactive avatar generator preview",
+    },
+    seo: {
+      title: "Team Avatar Maker: Browser-Based Avatar Generator",
+      description:
+        "Mix skin tones, hairstyles, eyes and colors to make friendly avatars for your team. Runs in the browser and exports PNG, JPEG and WebP. Try the playground.",
+      image: {
+        src: "/images/products/team-avatar-maker/team-avatar-maker-pro-app.png",
+        alt: "Team Avatar Maker Pro Edition with illustration style choices, a live avatar preview and export buttons",
+      },
     },
   },
   {

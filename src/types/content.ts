@@ -49,6 +49,8 @@ export type Product = {
   purchaseUrl?: string;
   badge?: string;
   image?: ImageAsset;
+  /** Overrides for search and social metadata on the product page. */
+  seo?: { title: string; description: string; image: ImageAsset };
 };
 
 export type ContentCard = {
