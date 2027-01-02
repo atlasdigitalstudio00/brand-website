@@ -42,8 +42,8 @@ export const products: Product[] = [
     purchaseUrl: teamAvatarMakerCheckout.current,
     badge: "Digital product",
     image: {
-      src: "/images/products/team-avatar-maker/team-avatar-maker-preview.webp",
-      alt: "Team Avatar Maker interactive avatar generator preview",
+      src: "/images/products/team-avatar-maker/team-avatar-maker-showcase.webp",
+      alt: "Six illustrated avatars made with Team Avatar Maker, each with a different skin tone, hairstyle, expression and outfit",
     },
     seo: {
       title: "Team Avatar Maker: Browser-Based Avatar Generator",
